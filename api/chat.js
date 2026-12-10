@@ -9,7 +9,8 @@ const RATE_LIMIT_PER_MIN = Number(process.env.RATE_LIMIT_PER_MIN) || 10;
 // Sites that may call this API from a browser, besides this deployment itself.
 // Override with ALLOWED_ORIGINS (comma-separated) in the Vercel project settings.
 const COMPANYFILES_ORIGINS = ['https://companyfiles.zip', 'https://www.companyfiles.zip'];
-const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS || COMPANYFILES_ORIGINS.join(','))
+const DEFAULT_ORIGINS = [...COMPANYFILES_ORIGINS, 'https://ragebot-alpha.vercel.app'];
+const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS || DEFAULT_ORIGINS.join(','))
   .split(',')
   .map(s => s.trim().replace(/\/$/, ''))
   .filter(Boolean);

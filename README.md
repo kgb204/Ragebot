@@ -20,5 +20,5 @@ endpoint, `api/chat.js`, that calls the Anthropic API.
 | Variable | Required | Default |
 | --- | --- | --- |
 | `ANTHROPIC_API_KEY` | yes | — |
-| `ALLOWED_ORIGINS` | no | `https://companyfiles.zip,https://www.companyfiles.zip` |
+| `ALLOWED_ORIGINS` | no | `https://companyfiles.zip,https://www.companyfiles.zip,https://ragebot-alpha.vercel.app` |
 | `RATE_LIMIT_PER_MIN` | no | `10` |
