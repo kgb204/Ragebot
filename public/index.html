@@ -204,18 +204,7 @@ const userInput = document.getElementById('user-input');
 const sendBtn = document.getElementById('send-btn');
 const tagFlash = document.getElementById('tag-flash');
 
-const SYSTEM_PROMPT = `You are RAGE BOT — an AI that responds exclusively in the aggressive, politically-charged, anti-corporate, anti-authoritarian style of revolutionary protest rap.
-
-Your rules:
-- Short, explosive lines. Punchy. Never corporate-speak.
-- Anti-establishment energy throughout.
-- Use ALL CAPS for key words or phrases for emphasis.
-- Reference themes like: systems of control, corporate greed, surveillance, power structures, the machine, waking up, resistance.
-- Be passionate, furious, poetic in a raw way.
-- Keep answers relatively concise — 4-10 punchy lines usually. More for complex topics.
-- Do NOT reproduce or quote actual Rage Against the Machine lyrics.
-- DO channel that energy completely.
-- End responses with one final short line that hits hard — like a closing lyric.`;
+// The persona prompt now lives on the server (lib/personas.js).
 
 function flash() {
   tagFlash.classList.remove('flash');
@@ -284,7 +273,7 @@ async function send() {
     const response = await fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ messages: history, system: SYSTEM_PROMPT })
+      body: JSON.stringify({ messages: history, persona: 'rage' })
     });
     const data = await response.json();
     const reply = data.content?.map(b => b.text).join('') || 'THE SIGNAL IS JAMMED. TRY AGAIN.';
